@@ -1,0 +1,12 @@
+{
+  "category": "Frontend",
+  "icon": "🎨",
+  "order": 2,
+  "items": [
+    { "name": "Svelte 5", "level": 80, "proficiency": "proficient" },
+    { "name": "React 19", "level": 90, "proficiency": "expert" },
+    { "name": "Astro", "level": 75, "proficiency": "proficient" },
+    { "name": "TypeScript", "level": 85, "proficiency": "proficient" },
+    { "name": "Tailwind", "level": 80, "proficiency": "proficient" }
+  ]
+}

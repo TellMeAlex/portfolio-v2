@@ -1,0 +1,11 @@
+{
+  "category": "IA agéntica",
+  "icon": "🤖",
+  "order": 1,
+  "items": [
+    { "name": "Claude Agent SDK", "level": 85, "proficiency": "proficient" },
+    { "name": "Prompt engineering", "level": 80, "proficiency": "proficient" },
+    { "name": "MCP servers", "level": 70, "proficiency": "comfortable" },
+    { "name": "RAG / embeddings", "level": 60, "proficiency": "comfortable" }
+  ]
+}

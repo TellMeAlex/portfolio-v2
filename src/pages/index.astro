@@ -1,0 +1,157 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BentoGrid from '@codigosinsiesta/theme/layout/BentoGrid.svelte';
+import BentoCard from '@codigosinsiesta/theme/layout/BentoCard.svelte';
+import SiteHeader from '@codigosinsiesta/theme/layout/SiteHeader.svelte';
+import SiteFooter from '@codigosinsiesta/theme/layout/SiteFooter.svelte';
+
+type FooterLink = { href: string; label: string; icon: string };
+
+const profile = await getEntry('profile', 'main');
+const projects = await getCollection('projects');
+const skills = await getCollection('skills');
+
+const links = [
+  { href: '#hero',     label: 'Inicio' },
+  { href: '#about',    label: 'Sobre mí' },
+  { href: '#projects', label: 'Proyectos' },
+  { href: '#skills',   label: 'Stack' },
+  { href: '#contact',  label: 'Contacto' },
+];
+
+const handles = profile?.data.handles;
+const footerLinks: FooterLink[] = [];
+if (handles?.github)   footerLinks.push({ href: handles.github,                  label: 'GitHub',   icon: 'github' });
+if (handles?.linkedin) footerLinks.push({ href: handles.linkedin,                label: 'LinkedIn', icon: 'linkedin' });
+if (handles?.email)    footerLinks.push({ href: `mailto:${handles.email}`,        label: 'Email',    icon: 'envelope' });
+---
+
+<BaseLayout
+  title={`${profile?.data.name ?? 'Portfolio'} · ${profile?.data.role ?? ''}`}
+  description={profile?.data.tagline}
+  scrollProgress
+>
+  <SiteHeader
+    slot="header"
+    {links}
+    activeHref="#hero"
+    logoVariant="both"
+    client:load
+  />
+
+  <div class="page-content">
+    <BentoGrid cols={12} gap="20px" dense ariaLabel="Layout principal" client:load>
+      <BentoCard size="xl" ariaLabel="Hero" id="hero" keyboardHint="Alt+1" client:visible>
+        <h1 class="hero-title">{profile?.data.name}</h1>
+        <p class="hero-role">{profile?.data.role}</p>
+        {profile?.data.tagline && <p class="hero-tagline">{profile.data.tagline}</p>}
+      </BentoCard>
+
+      <BentoCard size="md" ariaLabel="Sobre mí" id="about" keyboardHint="Alt+2" client:visible>
+        <h2 class="section-title">Sobre mí</h2>
+        <p class="placeholder">📝 Bio long-form pendiente — la copy llega en un PR aparte.</p>
+      </BentoCard>
+
+      <BentoCard size="md" ariaLabel="Stack técnico (resumen)" id="skills" keyboardHint="Alt+3" client:visible>
+        <h2 class="section-title">Stack</h2>
+        <ul class="stack-summary">
+          {skills.map((s) => (
+            <li><strong>{s.data.category}</strong> · {s.data.items.length} habilidades</li>
+          ))}
+        </ul>
+      </BentoCard>
+
+      <BentoCard size="lg" ariaLabel="Proyectos destacados" id="projects" keyboardHint="Alt+4" client:visible>
+        <h2 class="section-title">Proyectos destacados</h2>
+        <ul class="projects-list">
+          {projects.filter((p) => p.data.featured).map((p) => (
+            <li>
+              <a href={p.data.links?.repo ?? p.data.links?.live ?? '#'} target="_blank" rel="noopener noreferrer">
+                <strong>{p.data.title}</strong> ({p.data.year})
+              </a>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </BentoCard>
+
+      <BentoCard size="md" ariaLabel="Contacto" id="contact" keyboardHint="Alt+5" client:visible>
+        <h2 class="section-title">Contacto</h2>
+        <p class="placeholder">Más abajo en el pie ↓ o por LinkedIn.</p>
+      </BentoCard>
+    </BentoGrid>
+  </div>
+
+  <SiteFooter
+    slot="footer"
+    copyright={`© ${new Date().getFullYear()} ${profile?.data.name ?? 'Alejandro de la Fuente'}`}
+    tagline="Hecho con ♥ · parte de Código Sin Siesta"
+    links={footerLinks}
+  />
+</BaseLayout>
+
+<style>
+  .page-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 22px 64px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    color: var(--color-tinta);
+    margin: 0 0 8px 0;
+    line-height: 1.1;
+  }
+  .hero-role {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-cielo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+  }
+  .hero-tagline {
+    color: var(--color-tinta3);
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-cielo);
+    margin: 0 0 12px 0;
+    font-size: 18px;
+  }
+  .placeholder {
+    color: var(--color-tinta3);
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .stack-summary,
+  .projects-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--color-tinta2);
+    font-size: 14px;
+  }
+  .projects-list a {
+    color: var(--color-cielo);
+    text-decoration: none;
+  }
+  .projects-list a:hover {
+    color: var(--color-tinta);
+  }
+  .projects-list p {
+    margin: 4px 0 0 0;
+    color: var(--color-tinta3);
+    font-size: 13px;
+  }
+</style>

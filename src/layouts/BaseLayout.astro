@@ -1,0 +1,126 @@
+---
+/**
+ * BaseLayout — layout raíz de cualquier página del portfolio.
+ *
+ * Renderiza el `<html>` + `<head>` + estructura semántica (skip link,
+ * header, main, footer) emulando PageShell del theme. Los slots de header
+ * y footer se forwardean como Astro slots (compatibles con Svelte islands
+ * que se monten dentro).
+ *
+ * Por qué no usamos `<PageShell client:load>` aquí: la API de PageShell
+ * (snippets nombrados `header`/`main`/`footer`) no atraviesa limpio el
+ * bridge Astro→Svelte. Replicar la estructura en .astro mantiene SSR
+ * 100% y nos deja insertar islas selectivamente.
+ */
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'dark' | 'light';
+  scrollProgress?: boolean;
+  lang?: string;
+  skipLinkLabel?: string;
+}
+
+const {
+  title,
+  description = 'Portfolio personal de Alejandro de la Fuente — Technical Leader Specialist · Agentic AI.',
+  theme = 'dark',
+  scrollProgress = false,
+  lang = 'es',
+  skipLinkLabel = 'Saltar al contenido',
+} = Astro.props;
+---
+
+<!doctype html>
+<html {lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="csi-page-shell" data-theme={theme} {lang}>
+      <a class="csi-skip-link" href="#main">{skipLinkLabel}</a>
+
+      {scrollProgress && (
+        <div
+          class="csi-scroll-progress"
+          role="presentation"
+          aria-hidden="true"
+          style="--csi-scroll-progress: 0"
+          data-scroll-progress
+        />
+      )}
+
+      <header class="csi-page-header">
+        <slot name="header" />
+      </header>
+
+      <main id="main" class="csi-page-main" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="csi-page-footer">
+        <slot name="footer" />
+      </footer>
+    </div>
+
+    {scrollProgress && (
+      <script>
+        // Scroll progress — vanilla JS, sin hidratación de framework.
+        const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+        if (bar) {
+          const update = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            const p = max > 0 ? doc.scrollTop / max : 0;
+            bar.style.setProperty('--csi-scroll-progress', String(p));
+          };
+          update();
+          window.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+        }
+      </script>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  .csi-page-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-body);
+  }
+  .csi-page-main {
+    flex: 1;
+  }
+  .csi-page-main:focus {
+    outline: none;
+  }
+  .csi-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(var(--csi-scroll-progress, 0));
+    background: linear-gradient(
+      90deg,
+      var(--color-cobalto),
+      var(--color-electrico),
+      var(--color-cielo)
+    );
+    z-index: 100;
+    pointer-events: none;
+  }
+</style>
