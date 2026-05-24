@@ -16,7 +16,7 @@ importers:
         version: 6.0.2(astro@5.18.1(jiti@1.21.7)(rollup@4.60.4)(typescript@5.9.3)(yaml@2.9.0))(tailwindcss@3.4.19(yaml@2.9.0))
       '@codigosinsiesta/theme':
         specifier: github:CodigoSinSiesta/theme
-        version: https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/efc69bef2ce0d53e4d3ad5ad57cfaa6c874d641e(svelte@5.55.9)
+        version: https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/c06da99e2bfb06eb27d2913c380fc130d01ea2f4(svelte@5.55.9)
       astro:
         specifier: ^5.18.1
         version: 5.18.1(jiti@1.21.7)(rollup@4.60.4)(typescript@5.9.3)(yaml@2.9.0)
@@ -113,8 +113,8 @@ packages:
     resolution: {integrity: sha512-VERIM64vtTP1C4mxQ5thVT9fK0apjPFobqybMtA1UdUujWka24ERHbRHFGmpbbhp73MhV+KSsHQH9C6uOTdEQA==}
     engines: {node: '>=18'}
 
-  '@codigosinsiesta/theme@https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/efc69bef2ce0d53e4d3ad5ad57cfaa6c874d641e':
-    resolution: {tarball: https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/efc69bef2ce0d53e4d3ad5ad57cfaa6c874d641e}
+  '@codigosinsiesta/theme@https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/c06da99e2bfb06eb27d2913c380fc130d01ea2f4':
+    resolution: {tarball: https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/c06da99e2bfb06eb27d2913c380fc130d01ea2f4}
     version: 0.7.0
     peerDependencies:
       svelte: '>=5.0.0'
@@ -2500,7 +2500,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@codigosinsiesta/theme@https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/efc69bef2ce0d53e4d3ad5ad57cfaa6c874d641e(svelte@5.55.9)':
+  '@codigosinsiesta/theme@https://codeload.github.com/CodigoSinSiesta/theme/tar.gz/c06da99e2bfb06eb27d2913c380fc130d01ea2f4(svelte@5.55.9)':
     optionalDependencies:
       svelte: 5.55.9
 
