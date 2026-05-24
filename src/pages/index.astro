@@ -76,16 +76,52 @@ if (handles?.email)    footerLinks.push({ href: `mailto:${handles.email}`,      
         </ul>
       </BentoCard>
 
-      <BentoCard size="md" ariaLabel="Contacto" id="contact" keyboardHint="Alt+5" client:visible>
+      <BentoCard size="md" ariaLabel="Información de contacto" id="contact" keyboardHint="Alt+5" client:visible>
         <h2 class="section-title">Contacto</h2>
-        <p class="placeholder">Más abajo en el pie ↓ o por LinkedIn.</p>
+        <ul class="contact-list" aria-label="Detalles de contacto">
+          {handles?.email && (
+            <li>
+              <a class="contact-link" href={`mailto:${handles.email}`} aria-label={`Enviar email a ${handles.email}`}>
+                <span class="contact-icon" aria-hidden="true">📧</span>
+                <span>{handles.email}</span>
+              </a>
+            </li>
+          )}
+          {profile?.data.location && (
+            <li class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <span>{profile.data.location}</span>
+            </li>
+          )}
+        </ul>
+        <nav class="contact-social" aria-label="Redes sociales">
+          {
+            [
+              handles?.linkedin && { href: handles.linkedin, label: 'LinkedIn' },
+              handles?.github && { href: handles.github, label: 'GitHub' },
+            ]
+              .filter((l): l is { href: string; label: string } => Boolean(l))
+              .map((l) => (
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-social-link"
+                  aria-label={`${l.label} (abre en nueva pestaña)`}
+                >
+                  <span>{l.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))
+          }
+        </nav>
       </BentoCard>
     </BentoGrid>
   </div>
 
   <SiteFooter
     slot="footer"
-    copyright={`© ${new Date().getFullYear()} ${profile?.data.name ?? 'Alejandro de la Fuente'}`}
+    copyright={`© ${new Date().getFullYear()} ${profile?.data.fullName ?? profile?.data.name ?? 'Alejandro de la Fuente'}. Todos los derechos reservados.`}
     tagline="Hecho con ♥ · parte de Código Sin Siesta"
     links={footerLinks}
   />
@@ -141,6 +177,55 @@ if (handles?.email)    footerLinks.push({ href: `mailto:${handles.email}`,      
     gap: 8px;
     color: var(--color-tinta2);
     font-size: 14px;
+  }
+  /* Contact card — email + ubicación + social */
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .contact-link,
+  .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-tinta2);
+    text-decoration: none;
+    transition: color 150ms ease-out;
+  }
+  .contact-link:hover {
+    color: var(--color-cielo);
+  }
+  .contact-icon {
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .contact-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-borde);
+  }
+  .contact-social-link {
+    color: var(--color-cielo);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    transition: all 150ms ease-out;
+  }
+  .contact-social-link:hover {
+    border-color: var(--color-electrico);
+    background: color-mix(in oklab, var(--color-electrico) 12%, transparent);
   }
   .projects-list a {
     color: var(--color-cielo);
