@@ -17,7 +17,9 @@ const profile = defineCollection({
   type: 'content',
   schema: z.object({
     name: z.string(),
+    fullName: z.string().optional(), // nombre completo (para footer/legal)
     role: z.string(),
+    company: z.string().optional(),
     location: z.string().optional(),
     avatar: z.string().optional(), // path al asset, ej '/avatar.jpg'
     tagline: z.string().optional(),

@@ -1,7 +1,9 @@
 ---
 name: Alejandro de la Fuente
+fullName: Alejandro de la Fuente de la Rosa
 role: Technical Leader Specialist · Agentic AI
-location: Madrid, ES
+company: NTT DATA
+location: Jaén, Andalucía, España
 tagline: Calidad sobre velocidad. Comprensión sobre atajos.
 typingRoles:
   - Technical Leader Specialist
@@ -9,8 +11,8 @@ typingRoles:
   - Founder de Código Sin Siesta
 handles:
   github: https://github.com/TellMeAlex
-  linkedin: https://www.linkedin.com/in/alejandro-delafuentedelarosa
-  email: alejandro.delafuentedelarosa@emeal.nttdata.com
+  linkedin: https://www.linkedin.com/in/alejandro-de-la-fuente/
+  email: llamamealex@gmail.com
 ---
 
 # Sobre mí
